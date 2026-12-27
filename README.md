@@ -1,9 +1,22 @@
-# Maggam | thoughts woven daily
+# Maggam | thoughts, woven
 
 A personal writing site by Harshith. Next.js, three.js, plain CSS.
 
+**Live site:** https://maggam-final.vercel.app/
+
 - **Visitors** can read, leave comments, reply and like comments. They cannot write or change anything.
 - **You** have a private **Studio**: notifications, comment moderation, a composer for new threads, and your own themes.
+
+## The home page
+
+- **The cloth on the loom**: one stripe per thread, oldest to newest, in its theme colour. Hover to see the title, click to read. No dates or empty days. The row scrolls sideways (drag or mouse wheel) once it no longer fits.
+- **The cloth so far**: thread cards with theme tabs, combined with:
+  - **Newest** / **Oldest**: by thread date
+  - **Popular**: visitor comments plus comment likes, ties go to the newest (reads are not counted)
+  - **Relevant**: titles where the searched words appear earliest come first
+  - **Search by title**: the title must contain what you type; capital or small letters do not matter
+  - **From** / **To**: limit by date
+- Light and dark mode. It follows the device until the visitor uses the toggle.
 
 ## Two ways to run it (same site, same look)
 
@@ -49,7 +62,8 @@ Then open http://localhost:3000. The Studio is at /admin/login.
 - `Failed to connect to MetaMask`: comes from the MetaMask browser extension, not this site. It is kept out of the error overlay.
 - `Turbopack ... waiting for the filesystem to settle`: normal right after `npm install` on Windows. It stops on its own.
 - The round `N` badge belongs to `npm run dev` only and is switched off.
-- `npm audit` reports 0 vulnerabilities. Do not run `npm audit fix --force`.
+- A Next.js upgrade prompt during `npm run build` stops the build if you pick **Upgrade now**. Choose **Skip**, and upgrade separately (below).
+- Do not run `npm audit fix --force`.
 
 ## All commands
 
@@ -65,6 +79,28 @@ Then open http://localhost:3000. The Studio is at /admin/login.
 | `npm run new -- "Title"` | Creates a markdown template for a new thread |
 
 `push` and `pull` both accept `--dry` to show what they would do without changing anything.
+
+## Updating the live site
+
+Work on a branch, so the live site is untouched until you have checked the preview:
+
+    git switch main
+    git pull
+    git switch -c my-change
+    npm run build
+    git add -A
+    git commit -m "Describe the change"
+    git push -u origin my-change
+
+Make your edits before `npm run build`. Check the branch preview under **Deployments** in Vercel (it may use the live database, so do not publish or delete there). Then:
+
+    git switch main
+    git merge my-change
+    git push
+
+If the live site breaks, use **Instant Rollback** in Vercel.
+
+To upgrade Next.js, do it on its own branch with `npm install next@<version>`, then build and check as above.
 
 ## Putting it live on Vercel (free)
 
@@ -150,7 +186,7 @@ Vercel may name the database variables with its own prefix (for example `STORAGE
    - Enter starts a new paragraph; start a line with "- " for a list
    - one or two **closing lines**; each becomes a downloadable PNG card
    - **Preview**, then **Publish thread**
-5. Publishing lights a new square in the ledger and raises the thread count.
+5. Publishing adds a stripe to the cloth on the loom and raises the thread count.
 6. **Your threads** lists every thread with an **Edit** button; an edited thread keeps its address and comments.
 
 ## Your own themes (dyes)
@@ -187,6 +223,6 @@ The same code also runs on a server with a persistent disk (a VPS or AWS EC2): i
 - `lib/backend.js`        decides files or database, and keeps the short-lived cache
 - `lib/art.js`            the 30 vector illustrations (served as cached pictures at /art/)
 - `lib/dyes.js`           built-in dyes and the colour engine for your own
-- `components/`           interface pieces (ledger, composer, theme dialog, comments, 3D background, scroll thread)
+- `components/`           interface pieces (woven strip, thread grid, composer, theme dialog, comments, 3D background, scroll thread)
 - `scripts/`              setup, carry, push, pull, new-thread
 - `proxy.js`              first gate in front of /admin
