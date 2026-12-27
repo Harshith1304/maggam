@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { getThreads, formatDate } from '@/lib/threads';
 import { themesInUse } from '@/lib/dyes';
-import Ledger from '@/components/Ledger';
+import Bolt from '@/components/Bolt';
+import { popularity } from '@/lib/store';
 import ThreadGrid from '@/components/ThreadGrid';
 import PullThread from '@/components/PullThread';
 
@@ -10,9 +11,11 @@ export const dynamic = 'force-dynamic';
 export default async function Home() {
   const threads = await getThreads();
   const latest = threads[0];
+  const pop = await popularity().catch(() => ({}));
   const slim = threads.map((t) => ({
     slug: t.slug, title: t.title, date: t.date, dateLabel: formatDate(t.date, { day: 'numeric', month: 'short', year: 'numeric' }),
     category: t.category, dye: t.dye, motif: t.motif, cover: t.cover, excerpt: t.excerpt, minutes: t.minutes, number: t.number,
+    pop: pop[t.slug] || 0,
   }));
 
   return (
@@ -25,9 +28,9 @@ export default async function Home() {
             </span>
             <span className="wm-te" lang="te" aria-hidden="true">మగ్గం</span>
           </h1>
-          <p className="hero-line">Thoughts, woven daily.</p>
+          <p className="hero-line">Thoughts, woven slowly.</p>
           <p className="hero-sub">
-            Short writings on discipline, people, solitude and the roads between, one thread a day. Nothing here is
+            Short writings on discipline, people, solitude and the roads between. Nothing here is
             reworded after the fact.
           </p>
           {latest ? (
@@ -46,13 +49,13 @@ export default async function Home() {
             <p className="hero-latest"><span>The loom is still empty. The first thread will appear here.</span></p>
           )}
         </div>
-        <a href="#ledger" className="hero-thread" aria-label="Scroll down">
+        <a href="#loom" className="hero-thread" aria-label="Scroll down">
           <svg viewBox="0 0 24 90" width="24" height="90" aria-hidden="true"><path d="M12 0 V70" stroke="var(--accent)" strokeWidth="2" /><circle cx="12" cy="78" r="6" fill="var(--accent)" /></svg>
         </a>
       </section>
 
-      <div id="ledger" />
-      {latest && <Ledger threads={slim.map(({ slug, title, date }) => ({ slug, title, date }))} />}
+      <div id="loom" />
+      {latest && <Bolt threads={slim.map(({ slug, title, dye, category }) => ({ slug, title, dye, category }))} />}
 
       {latest && <section id="cloth" className="cloth-section" aria-labelledby="cloth-h">
         <div className="wrap">

@@ -15,20 +15,20 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  title: { default: 'Maggam | thoughts woven daily', template: '%s | Maggam' },
-  description: 'Short writings on discipline, people, solitude and the roads between, woven one thread a day by Harshith.',
+  title: { default: 'Maggam | thoughts, woven', template: '%s | Maggam' },
+  description: 'Short writings on discipline, people, solitude and the roads between, woven by Harshith.',
   icons: { icon: '/favicon.svg' },
-  openGraph: { title: 'Maggam | thoughts woven daily', description: 'One thread a day. Writing by Harshith.', type: 'website' },
+  openGraph: { title: 'Maggam | thoughts, woven', description: 'Writing by Harshith.', type: 'website' },
 };
 
 export const viewport = { themeColor: '#0A0F2B' };
 
 // Runs before first paint so there is never a flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('maggam-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();`;
+const themeScript = String.raw`(function(){try{var t=localStorage.getItem('maggam-theme');if(!t){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}})();`;
 
 // Browser extensions (wallets, translators...) sometimes throw errors inside our page. They are not ours,
 // so they are kept out of the error overlay. Errors from the site's own code are never touched.
-const extensionGuard = `(function(){function mine(x){var s=(x&&(x.stack||x.message))||String(x||'');return /(chrome|moz|safari-web)-extension:\/\//.test(s)}window.addEventListener('unhandledrejection',function(e){if(mine(e.reason)){e.preventDefault();e.stopImmediatePropagation()}},true);window.addEventListener('error',function(e){if(mine(e.error)||/-extension:\/\//.test(e.filename||'')){e.preventDefault();e.stopImmediatePropagation()}},true)})();`;
+const extensionGuard = String.raw`(function(){function mine(x){var s=(x&&(x.stack||x.message))||String(x||'');return /(chrome|moz|safari-web)-extension:\/\//.test(s)}window.addEventListener('unhandledrejection',function(e){if(mine(e.reason)){e.preventDefault();e.stopImmediatePropagation()}},true);window.addEventListener('error',function(e){if(mine(e.error)||/-extension:\/\//.test(e.filename||'')){e.preventDefault();e.stopImmediatePropagation()}},true)})();`;
 
 export default function RootLayout({ children }) {
   return (

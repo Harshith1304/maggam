@@ -9,16 +9,16 @@ const TABS = [
     sub: 'what never moves',
     body: [
       'On a loom, the warp threads are strung first and they stay put. Everything woven afterwards is held up by them.',
-      'The warp of this site is the handful of ideas that keep coming back in the writing: show up every day, hold your ground without hardening, choose dharma over convenience, and be at peace walking alone when the crowd is walking wrong.',
+      'The warp of this site is the handful of ideas that keep coming back in the writing: keep showing up, hold your ground without hardening, choose dharma over convenience, and be at peace walking alone when the crowd is walking wrong.',
     ],
   },
   {
     id: 'weft',
     label: 'The weft',
-    sub: 'what each day adds',
+    sub: 'what each thread adds',
     body: [
-      'The weft is the thread that crosses the warp, one pass at a time. On this site, one pass is one day of writing.',
-      'A single pass looks like nothing. A month of passes is cloth. And cloth keeps honest records: skip a day and the gap stays visible, which is why the ledger on the home page counts every day, written or not.',
+      'The weft is the thread that crosses the warp, one pass at a time. On this site, one pass is one piece of writing.',
+      'A single pass looks like nothing. Enough passes make cloth, at whatever pace they come.',
     ],
   },
 ];

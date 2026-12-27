@@ -116,16 +116,6 @@ main { flex: 1; }
 @keyframes dangle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
 /* 5 · ledger ------------------------------------------------------------- */
-.ledger { padding: clamp(3rem, 8vw, 6rem) 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-2) 82%, transparent) 14%, color-mix(in srgb, var(--bg-2) 82%, transparent) 86%, transparent); }
-.ledger-in { width: min(var(--maxw), 100% - 2.5rem); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
-.ledger-big { margin-top: 1.1rem; font-family: var(--font-display); font-weight: 700; font-stretch: 85%; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; }
-.ledger-big b { font-weight: 800; color: var(--accent); font-size: 1.5em; }
-.ledger-sub { margin-top: 0.8rem; color: var(--ink-2); max-width: 30rem; }
-.ledger-stats { list-style: none; padding: 0; display: flex; gap: 2.2rem; margin-top: 1.4rem; }
-.ledger-stats b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1; }
-.ledger-stats span { font-size: 0.9rem; color: var(--muted); }
-.ledger-today { margin-top: 1.4rem; display: inline-block; padding: 0.45rem 0.9rem; font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; border: 1.5px dashed var(--accent); border-radius: 2px; }
-.ledger-today.is-done { border-style: solid; background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .cal-head, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .cal-head { margin-bottom: 6px; font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; color: var(--muted); text-align: center; }
 .cell { position: relative; aspect-ratio: 1; display: grid; place-items: center; border-radius: 3px; font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; }
@@ -298,7 +288,7 @@ main { flex: 1; }
 }
 
 @media (max-width: 960px) {
-  .ledger-in, .cloth-head, .qcard { grid-template-columns: 1fr; }
+  .cloth-head, .qcard { grid-template-columns: 1fr; }
   .swatch.w7, .swatch.w5, .swatch.w6 { grid-column: span 12; }
   .swatch.w4 { grid-column: span 6; }
   .qcard-img { max-width: 420px; }
@@ -330,16 +320,11 @@ main { flex: 1; }
 /* ==========================================================================
    12 · ledger (quiet version) · reader text sizes
    ========================================================================== */
-.ledger-sub { margin-top: 0.8rem; color: var(--muted); font-size: 1rem; max-width: 28rem; }
 .ledger-key { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1rem; font-family: var(--font-display); font-weight: 500; font-size: 0.88rem; color: var(--muted); }
 .ledger-key li { display: inline-flex; align-items: center; gap: 0.5rem; }
 .key { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
 .key.on { background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 4px), repeating-linear-gradient(0deg, rgba(255, 210, 90, 0.35) 0 2px, transparent 2px 4px), #2c3c93; }
 .key.gap { border: 1.5px dashed var(--muted); opacity: 0.8; }
-.ledger-streaks { margin: 1.3rem 0 0; display: grid; gap: 0.45rem; max-width: 22rem; }
-.ledger-streaks div { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.45rem; border-bottom: 1px dashed var(--line); font-family: var(--font-display); }
-.ledger-streaks dt { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
-.ledger-streaks dd { margin: 0; font-size: 0.95rem; font-weight: 700; }
 
 .thread-body[data-size='small'] { font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.1rem); line-height: 1.7; }
 .thread-body[data-size='large'] { width: min(760px, 100% - 2.5rem); font-size: clamp(1.28rem, 1.18rem + 0.5vw, 1.55rem); line-height: 1.7; }
@@ -463,9 +448,7 @@ main { flex: 1; }
    15 · calendar months · covers · paragraph sizes · dialog · scrollbar
    ========================================================================== */
 
-/* the ledger, now a real month view */
-.ledger-text { display: flex; flex-direction: column; align-items: flex-start; }
-.ledger-today { margin-top: 1.3rem; }
+/* the month view used by the Studio date picker */
 .cal-nav { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-bottom: 1rem; }
 .cal-month { min-width: 11ch; text-align: center; font-family: var(--font-display); font-weight: 800; font-stretch: 82%; font-size: clamp(1.5rem, 2.8vw, 2.1rem); letter-spacing: -0.02em; line-height: 1; }
 .cal-arrow { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border: 1.5px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); transition: border-color 0.2s, transform 0.25s var(--ease), background 0.2s; }
@@ -659,3 +642,21 @@ html { scroll-behavior: smooth; overscroll-behavior-y: none; }
 /* shown in the Studio only when the live site has no database connected */
 .studio-warn { margin: 1.4rem 0 0; padding: 1rem 1.2rem; border-left: 4px solid #e0566b; background: color-mix(in srgb, #e0566b 12%, transparent); border-radius: 0 6px 6px 0; line-height: 1.55; }
 .studio-warn b { font-family: var(--font-display); }
+
+/* 16 · the bolt and the sort bar */
+.bolt { padding-block: clamp(3rem, 8vw, 5rem) 0; }
+.bolt-sub { margin-top: 0.6rem; color: var(--muted); }
+.cloth-head, .bolt > h2, .bolt-sub { text-shadow: 0 0 6px var(--bg), 0 0 14px var(--bg); }
+.chips { margin-bottom: 0.9rem; }
+.sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; font-family: var(--font-display); font-size: 0.9rem; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sortbar .chip, .sortbar input { background-color: var(--surface); font-size: 0.9rem; }
+.sortbar .chip.is-on { background: var(--ink); }
+.sortbar input { font-family: inherit; color: var(--ink); border: 1.5px solid var(--line); border-radius: 2px; padding: 0.5rem 0.7rem; }
+.sort-note { min-height: 1.6rem; margin: 0.4rem 0 0.8rem; color: var(--muted); }
+.chips .chip:not(.is-on) { background: var(--surface); }
+.bolt-strip { list-style: none; margin: 1.4rem 0 0; padding: 8px 4px; display: flex; gap: 4px; overflow-x: auto; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--accent) var(--surface); background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 12px); }
+.bolt-strip li { flex: 0 0 18px; }
+.bolt-strip a { display: block; height: 110px; transition: transform 0.18s ease-out; }
+.bolt-strip a:hover, .bolt-strip a:focus-visible { transform: translateY(-6px); }
+.bolt-label { min-height: 3.2rem; margin: 0.6rem 0; color: var(--accent); }

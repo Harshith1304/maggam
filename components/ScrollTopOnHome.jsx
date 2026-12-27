@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 
 /* After the home page opens:
    - from "Maggam" in the header: land on the very top (the hero);
-   - from a link to a section (Threads, All threads, See the ledger) or an address ending in #cloth:
+   - from a link to a section (Threads, All threads, See the loom) or an address ending in #cloth:
      wait until that section exists, then scroll to it. */
 export default function ScrollTopOnHome() {
   const path = usePathname();

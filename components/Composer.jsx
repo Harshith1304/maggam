@@ -215,11 +215,11 @@ export default function Composer({ initial, total, taken = [], minDate = '2026-0
       <div className="studio compose-done">
         <h1 className="about-title studio-title">{done.edited ? 'Thread updated.' : 'Woven in.'}</h1>
         <p className="about-lede">
-          {done.edited ? 'Your changes are live.' : `It now sits in the cloth and in the ledger. The count reads ${done.total} ${done.total === 1 ? 'thread' : 'threads'}.`}
+          {done.edited ? 'Your changes are live.' : `It now sits in the cloth. The count reads ${done.total} ${done.total === 1 ? 'thread' : 'threads'}.`}
         </p>
         <p className="studio-cta" style={{ marginTop: '1.6rem' }}>
           <Link className="btn" href={`/threads/${done.slug}/`}>View the thread</Link>
-          <ThreadsLink target="ledger" className="btn btn--ghost">See the ledger</ThreadsLink>
+          <ThreadsLink target="loom" className="btn btn--ghost">See the loom</ThreadsLink>
           <Link className="btn btn--ghost" href="/admin/">Back to Studio</Link>
           {!edit && <a className="btn btn--ghost" href="/admin/write/">Write another</a>}
         </p>
